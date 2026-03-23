@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>QuestLog ULTRA | Final Edition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="vortex-bg"></div>
+
+    <nav class="ultra-nav">
+        <div class="brand">QL<span>ULTRA</span></div>
+        <div class="search-pill">
+            <input type="text" id="game-search" placeholder="Search the multiverse...">
+            <button id="search-btn">🔍</button>
+        </div>
+        <div class="nav-btns">
+            <button id="random-btn" class="pill-btn highlight">🎲 Surprise</button>
+            <button id="theme-toggle" class="circle-btn">🌓</button>
+        </div>
+    </nav>
+
+    <div class="filter-bar">
+        <button class="genre-chip active" data-genre="">All</button>
+        <button class="genre-chip" data-genre="action">Action</button>
+        <button class="genre-chip" data-genre="indie">Indie</button>
+        <button class="genre-chip" data-genre="adventure">Adventure</button>
+        <button class="genre-chip" data-genre="role-playing-games-rpg">RPG</button>
+        <button class="genre-chip" data-genre="strategy">Strategy</button>
+    </div>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="stats-row">
+                <div class="stat-item"><b id="count-favs">0</b>Saved</div>
+                <div class="stat-item"><b id="count-hours">0</b>Hours</div>
+            </div>
+            <div class="sidebar-header">
+                <h3>Collection</h3>
+                <div class="actions">
+                    <button id="export-pdf" title="Download PDF">📄</button>
+                    <button id="clear-all" title="Wipe Data">🗑️</button>
+                </div>
+            </div>
+            <div id="fav-list" class="scroll-area"></div>
+        </aside>
+
+        <main id="game-grid" class="grid"></main>
+    </div>
+
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Action Saved</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
